@@ -18,7 +18,8 @@ dammlea/
 │   ├── 04-python-basics-pandas.md
 │   ├── 05-python-basics-matplotlib.md
 │   ├── 06-data-preprocessing-and-sources.md
-│   └── 08-feature-engineering-in-python.md
+│   ├── 08-feature-engineering-in-python.md
+│   └── 09-feature-engineering-function.md
 └── ch10/                                    # نوت‌بوک‌ها و فایل‌های CSV تمرینی
     ├── SJ_Deep_For_Algo_Trading_02.ipynb
     ├── SJ_Deep_For_Algo_Trading_03.ipynb
@@ -48,6 +49,7 @@ dammlea/
 | ۶ | پیش‌پردازش داده‌ها و دریافت قیمت از فایل، Yahoo Finance و بورس تهران | [06-data-preprocessing-and-sources.md](lessons/06-data-preprocessing-and-sources.md) | [SJ_Deep_For_Algo_Trading_02.ipynb](ch10/SJ_Deep_For_Algo_Trading_02.ipynb) |
 | ۷ | تحلیل اکتشافی داده‌ها (`EDA`) و ساخت فیچرهای سهام | [07-exploratory-data-analysis.md](07-exploratory-data-analysis.md) | — |
 | ۸ | ساخت فیچرهای سهام در پایتون (`SMA`، نوسان `MSD` و `RSI`) | [08-feature-engineering-in-python.md](lessons/08-feature-engineering-in-python.md) | [SJ_Deep_For_Algo_Trading_03.ipynb](ch10/SJ_Deep_For_Algo_Trading_03.ipynb) |
+| ۹ | ساخت تابع خودکار `feature_engineering` برای پیش‌پردازش سهام | [09-feature-engineering-function.md](lessons/09-feature-engineering-function.md) | [SJ_Deep_For_Algo_Trading_03.ipynb](ch10/SJ_Deep_For_Algo_Trading_03.ipynb) |
 
 ---
 
@@ -55,7 +57,7 @@ dammlea/
 
 - **نوت‌بوک‌ها:**
   - [SJ_Deep_For_Algo_Trading_02.ipynb](ch10/SJ_Deep_For_Algo_Trading_02.ipynb) — خواندن CSV، دریافت داده از `yfinance` و `finpy_tse`
-  - [SJ_Deep_For_Algo_Trading_03.ipynb](ch10/SJ_Deep_For_Algo_Trading_03.ipynb) — محاسبه `SMA`، `MSD`، `RSI` و ساخت تابع `feature_engineering`
+  - [SJ_Deep_For_Algo_Trading_03.ipynb](ch10/SJ_Deep_For_Algo_Trading_03.ipynb) — محاسبه `SMA`، `MSD`، `RSI` و ساخت تابع `feature_engineering` (درسنامه‌های ۸ و ۹)
 - **دیتاست‌های روزانه (`D1`):**  
   `AUDCAD_D1.csv`, `AUDUSD_D1.csv`, `BTCUSD_D1.csv`, `ETCUSD_D1.csv`, `ETHUSD_D1.csv`, `EURGBP_D1.csv`, `EURUSD_D1.csv`, `GBPUSD_D1.csv`, `LTCUSD_D1.csv`
 
