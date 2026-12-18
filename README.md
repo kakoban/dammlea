@@ -19,7 +19,8 @@ dammlea/
 │   ├── 05-python-basics-matplotlib.md
 │   ├── 06-data-preprocessing-and-sources.md
 │   ├── 08-feature-engineering-in-python.md
-│   └── 09-feature-engineering-function.md
+│   ├── 09-feature-engineering-function.md
+│   └── 10-powerbi-to-python-pandas.md
 └── ch10/                                    # نوت‌بوک‌ها و فایل‌های CSV تمرینی
     ├── SJ_Deep_For_Algo_Trading_02.ipynb
     ├── SJ_Deep_For_Algo_Trading_03.ipynb
@@ -50,6 +51,7 @@ dammlea/
 | ۷ | تحلیل اکتشافی داده‌ها (`EDA`) و ساخت فیچرهای سهام | [07-exploratory-data-analysis.md](07-exploratory-data-analysis.md) | — |
 | ۸ | ساخت فیچرهای سهام در پایتون (`SMA`، نوسان `MSD` و `RSI`) | [08-feature-engineering-in-python.md](lessons/08-feature-engineering-in-python.md) | [SJ_Deep_For_Algo_Trading_03.ipynb](ch10/SJ_Deep_For_Algo_Trading_03.ipynb) |
 | ۹ | ساخت تابع خودکار `feature_engineering` برای پیش‌پردازش سهام | [09-feature-engineering-function.md](lessons/09-feature-engineering-function.md) | [SJ_Deep_For_Algo_Trading_03.ipynb](ch10/SJ_Deep_For_Algo_Trading_03.ipynb) |
+| ۱۰ | معادل‌سازی عملیات `Power BI` در پایتون (`Power Query` و `DAX` تا `Pandas`) | [10-powerbi-to-python-pandas.md](lessons/10-powerbi-to-python-pandas.md) | — |
 
 ---
 

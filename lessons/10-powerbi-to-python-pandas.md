@@ -1,0 +1,209 @@
+# درسنامه ۱۰: معادل‌سازی عملیات `Power BI` در پایتون (`Power Query` و `DAX` به زبان `Pandas`)
+
+> **مبحث:** پیش‌پردازش و تحلیل داده‌های مالی — نقشه تبدیل عملیات روزمره `Power BI` به کدهای پایتون
+> **مخاطب این درسنامه:** اگر قبلاً با **Power BI** (یا `Power Query` در اکسل) گزارش ساخته‌اید و حالا می‌خواهید همان کارها را برای آماده‌سازی داده‌های هوش مصنوعی در پایتون انجام دهید، این درسنامه دقیقاً پل ارتباطی شماست.
+
+---
+
+## ۱. دید کلی: هر بخش `Power BI` در پایتون چه نام دارد؟
+
+در `Power BI` معمولاً با ۳ لایه کار می‌کنید: آماده کردن جدول (`Power Query`)، نوشتن فرمول و محاسبه (`DAX`) و کشیدن نمودار (`Report View`). در پایتون همه این‌ها با دو ابزار اصلی یعنی **`Pandas`** (مطابق [درسنامه ۴](04-python-basics-pandas.md)) و **`Matplotlib`** (مطابق [درسنامه ۵](05-python-basics-matplotlib.md)) انجام می‌شود:
+
+| کار در `Power BI` | ابزار در `Power BI` | معادل مستقیم در پایتون |
+| :--- | :--- | :--- |
+| خواندن فایل CSV، Excel یا وب | `Get Data` | `pd.read_csv()` / `pd.read_excel()` / `yf.download()` |
+| تمیزکاری جدول (حذف، فیلتر، تغییر نام) | `Power Query Editor` | متدهای `Pandas` روی `DataFrame` |
+| لیست مراحل تمیزکاری (`Applied Steps`) | `Refresh` در Power Query | نوشتن تابع (`def preprocessing(...)`) |
+| ساخت ستون محاسباتی (`Calculated Column`) | فرمول `DAX` | ساخت مستقیم ستون: `df["col"] = ...` |
+| مقایسه با روز قبل و بازه متحرک | `Time Intelligence` (`PREVIOUSDAY` / `DATESINPERIOD`) | `.shift(1)` و `.rolling(n)` |
+| ترکیب دو جدول (`Merge` / `Append`) | `Merge` و `Append Queries` | `pd.merge()` و `pd.concat()` |
+| رسم نمودار خطی و نقطه‌ای | `Visualizations` | `df.plot()` و `Matplotlib` |
+
+---
+
+## ۲. معادل‌های `Power Query` (تمیزکاری و آماده‌سازی جدول)
+
+در این بخش فرض می‌کنیم یکی از فایل‌های واقعی پوشه `ch10` (مثل `EURUSD_D1.csv`) یا جدول سهام را باز کرده‌ایم.
+
+### ۱) `Get Data` (خواندن فایل با جداکننده `Tab`)
+- **در Power BI:** `Get Data → Text/CSV → انتخاب Delimiter روی Tab`
+- **در پایتون:**
+```python
+import pandas as pd
+
+df = pd.read_csv("ch10/EURUSD_D1.csv", delimiter="\t", index_col="<DATE>", parse_dates=True)
+```
+
+### ۲) `Remove Columns` و `Rename Columns` (حذف و تغییر نام ستون‌ها)
+- **در Power BI:** کلیک راست روی ستون‌ها → `Remove` و دوبار کلیک برای `Rename`
+- **در پایتون:**
+```python
+# حذف دو ستون آخر (دقیقاً مثل Remove Columns)
+df = df.iloc[:, :-2]
+
+# یا حذف با اسم ستون‌ها
+# df.drop(columns=["<VOL>", "<SPREAD>"], inplace=True)
+
+# تغییر نام ستون‌ها
+df.columns = ["open", "high", "low", "close", "volume"]
+df.index.name = "time"
+```
+
+### ۳) `Remove Empty` و `Fill Down` (مدیریت خانه‌های خالی)
+- **در Power BI:** فیلتر ستون و حذف `null` یا `Transform → Fill → Down`
+- **در پایتون:**
+```python
+df = df.dropna()     # حذف ردیف‌های خالی (Remove Empty)
+# df = df.ffill()    # پر کردن جای خالی با مقدار ردیف بالایی (Fill Down)
+# df = df.fillna(0)  # جایگزینی مقدار خالی با صفر (Replace Values: null -> 0)
+```
+
+### ۴) `Filter Rows` (فیلتر شرطی و بازه تاریخی)
+- **در Power BI:** کلیک روی فلش کنار نام ستون و گذاشتن شرط عددی یا تاریخی
+- **در پایتون:**
+```python
+# فیلتر عددی (مثلاً روزهایی که قیمت بسته شدن بالای ۱.۱۰ بوده)
+high_days = df[df["close"] > 1.10]
+
+# فیلتر دو شرطی همزمان (مثل AND در فیلتر Power BI)
+active_days = df[(df["close"] > 1.10) & (df["volume"] > 50000)]
+
+# فیلتر تاریخ (فقط سال ۲۰۲۰، یا یک بازه مشخص)
+df_2020 = df.loc["2020"]
+df_range = df.loc["2020-01-01":"2021-06-30"]
+```
+
+### ۵) `Change Type` و `Sort` (تغییر نوع داده و مرتب‌سازی)
+- **در Power BI:** کلیک روی آیکون `1.2` یا تقویم کنار اسم ستون، و `Sort Ascending / Descending`
+- **در پایتون:**
+```python
+df["close"] = df["close"].astype(float)   # تبدیل نوع به عدد اعشاری
+df = df.sort_index(ascending=True)        # مرتب‌سازی زمانی از قدیم به جدید
+```
+
+### ۶) `Group By` و تبدیل تایم‌فریم (`Resample`)
+- **در Power BI:** `Transform → Group By` (مثلاً میانگین یا مجموع بر اساس یک ستون)
+- **در پایتون:**
+```python
+# گروه‌بندی بر اساس هر ستون دسته‌بندی (مثل نماد سهم)
+# df.groupby("Symbol")["close"].mean()
+
+# گروه‌بندی هوشمند روی تاریخ: تبدیل داده‌های روزانه به میانگین ماهانه
+monthly_close = df["close"].resample("ME").mean()
+```
+
+### ۷) `Merge Queries` و `Append Queries` (وصل کردن دو جدول)
+- **در Power BI:**
+  - `Merge`: آوردن ستون از جدول دوم با یک کلید مشترک (مثل `Date` یا `Symbol`)
+  - `Append`: چسباندن ردیف‌های دو جدول هم‌شکل زیر هم
+- **در پایتون:**
+```python
+# Merge (مثلاً چسباندن قیمت EURUSD و GBPUSD بر اساس تاریخ مشترک)
+merged = pd.merge(df_eur[["close"]], df_gbp[["close"]], on="time", suffixes=("_eur", "_gbp"))
+
+# Append (چسباندن جدول سال ۲۰۲۲ و ۲۰۲۳ زیر هم)
+combined = pd.concat([df_2022, df_2023])
+```
+
+---
+
+## ۳. معادل‌های `DAX` (ستون محاسباتی، شرط و بازه متحرک)
+
+در `Power BI` برای ساخت ستون‌های تحلیلی سراغ زبان `DAX` می‌روید؛ در پایتون این کارها خیلی کوتاه‌تر و خواناتر هستند (و برای جلوگیری از **لو رفتن آینده** در مدل‌های هوش مصنوعی، با `.shift(1)` کنترل می‌شوند).
+
+### ۱) ستون محاسباتی ساده (`Calculated Column`)
+- **در DAX:** `Range = Market[High] - Market[Low]`
+- **در پایتون:**
+```python
+df["range"] = df["high"] - df["low"]
+```
+
+### ۲) شرط (`IF` در `DAX`)
+- **در DAX:** `Trend = IF(Market[returns] > 0, "Up", "Down")`
+- **در پایتون (با `NumPy`):**
+```python
+import numpy as np
+
+df["returns"] = df["close"].pct_change(1)
+df["trend"] = np.where(df["returns"] > 0, "Up", "Down")
+```
+
+### ۳) مقدار روز قبل (`PREVIOUSDAY` در `DAX`)
+در `DAX` گرفتن مقدار ردیف قبلی وقتی روزهای تعطیل بورس وسط تاریخ‌ها می‌افتد خیلی دردسرساز است (`PREVIOUSDAY` روی روزهای غیرمعاملاتی خالی برمی‌گرداند!).  
+- **در پایتون:** `.shift(1)` بدون دردسر **ردیف معاملاتی قبلی** را می‌آورد:
+```python
+df["prev_close"] = df["close"].shift(1)
+```
+
+### ۴) میانگین و نوسان متحرک (`DATESINPERIOD` در `DAX`)
+در `DAX` برای میانگین ۱۵ روزه متحرک مجبورید فرمولی شبیه `CALCULATE(AVERAGE(...), DATESINPERIOD(...))` بنویسید.  
+- **در پایتون:** فقط یک متد `.rolling(...)` کافی است (مطابق [درسنامه ۸](08-feature-engineering-in-python.md)):
+```python
+df["SMA 15"] = df["close"].rolling(15).mean().shift(1)
+df["MSD 10"] = df["returns"].rolling(10).std().shift(1)
+```
+
+### ۵) کارت‌های خلاصه آمار (`Card Visuals` / `SUMMARIZE`)
+- **در Power BI:** ساخت چند کارت جدا برای `Min`، `Max`، `Average` و `Median`
+- **در پایتون:** یک دستور همه‌چیز را یک‌جا می‌دهد:
+```python
+df.describe()
+```
+
+---
+
+## ۴. معادل `Visualizations` و دکمه `Refresh` (`Applied Steps`)
+
+### ۱) نمودار خطی و نقطه‌ای (`Line Chart` / `Scatter Chart`)
+- **در Power BI:** کشیدن فیلد `Date` روی `X-axis` و فیلدهای `close` و `SMA 15` روی `Y-axis`
+- **در پایتون:**
+```python
+df[["close", "SMA 15"]].loc["2020"].plot(figsize=(15, 7))
+```
+و برای نمودار نقطه‌ای (`Scatter`):
+```python
+import matplotlib.pyplot as plt
+plt.scatter(df["returns"], df["MSD 10"])
+```
+
+### ۲) راز `Applied Steps` و `Refresh` در پایتون چیست؟
+در `Power BI` هر تغییری در `Power Query` بدهید، داخل لیست **Applied Steps** ضبط می‌شود تا دفعه بعد با زدن **`Refresh`** روی داده جدید، تمام مراحل خودکار تکرار شوند.
+
+در پایتون، دقیقاً **توابعی مثل `preprocessing` و `feature_engineering`** که در [درسنامه ۶](06-data-preprocessing-and-sources.md) و [درسنامه ۹](09-feature-engineering-function.md) ساختیم، همان نقش **Applied Steps + Refresh** را دارند: یک بار منطق تمیزکاری را می‌نویسید و هر بار فایل جدید دادید، فقط تابع را صدا می‌زنید!
+
+---
+
+## ۵. مثال کامل: کل یک پایپ‌لاین `Power BI` در ۱۰ خط پایتون
+
+کد زیر تمام کارهای `Get Data` + `Power Query` + `DAX` + `Line Chart` را روی فایل `EURUSD_D1.csv` یک‌جا انجام می‌دهد:
+
+```python
+import pandas as pd
+import numpy as np
+
+# ۱) Get Data + Power Query (خواندن، حذف ستون اضافی، تغییر نام و حذف خالی‌ها)
+df = pd.read_csv("ch10/EURUSD_D1.csv", delimiter="\t", index_col="<DATE>", parse_dates=True).dropna()
+df = df.iloc[:, :-2]
+df.columns = ["open", "high", "low", "close", "volume"]
+
+# ۲) DAX Equivalents (بازده، میانگین متحرک و شرط صعود/نزول)
+df["returns"] = df["close"].pct_change(1)
+df["SMA 15"] = df["close"].rolling(15).mean().shift(1)
+df["trend"] = np.where(df["returns"] > 0, "Up", "Down")
+
+# ۳) Filter + Visualization (فیلتر سال ۲۰۲۰ و رسم نمودار)
+df[["close", "SMA 15"]].loc["2020"].plot(figsize=(14, 6))
+```
+
+---
+
+## جمع‌بندی و تمرین پایان درس
+
+- **`Power Query`** در پایتون همان متدهای پاک‌سازی `Pandas` است (`read_csv`, `drop`, `rename`, `dropna`, `loc`, `merge`, `concat`).
+- فرمول‌های **`DAX`** در پایتون با عملیات مستقیم روی ستون‌ها (`+`, `-`, `np.where`, `.shift(1)`, `.rolling()`) خیلی کوتاه‌تر و سریع‌تر نوشته می‌شوند.
+- **`Applied Steps` و `Refresh`** در پایتون معادل نوشتن یک تابع تمیز (`def`) و صدا زدن آن روی داده‌های جدید است.
+
+**تمرین شما:**
+1. فایل `ch10/BTCUSD_D1.csv` را بخوانید، دو ستون آخرش را حذف کنید و اسم ستون‌ها را استاندارد بگذارید (`Get Data + Power Query`).
+2. یک ستون جدید به نام `daily_range` برابر با `high - low` و یک ستون `is_green` با `np.where(df["close"] > df["open"], 1, 0)` بسازید (`DAX Calculated Column + IF`).
+3. با `.resample("ME").mean()` میانگین ماهانه قیمت `close` بیت‌کوین را حساب کنید و روی نمودار رسم کنید (`Group By + Line Chart`).
