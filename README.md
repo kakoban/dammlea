@@ -11,7 +11,7 @@
 dammlea/
 ├── README.md
 ├── 07-exploratory-data-analysis.md          # درسنامه ۷: تحلیل اکتشافی داده‌ها (EDA)
-├── lessons/                                 # درسنامه‌های ۱ تا ۶ و ۸
+├── lessons/                                 # درسنامه‌های ۱ تا ۶ و ۸ تا ۱۰
 │   ├── 01-environment-setup.md
 │   ├── 02-gpu-setup-and-cpu-vs-gpu-test.md
 │   ├── 03-python-basics-numpy.md
@@ -21,10 +21,12 @@ dammlea/
 │   ├── 08-feature-engineering-in-python.md
 │   ├── 09-feature-engineering-function.md
 │   └── 10-powerbi-to-python-pandas.md
-└── ch10/                                    # نوت‌بوک‌ها و فایل‌های CSV تمرینی
-    ├── SJ_Deep_For_Algo_Trading_02.ipynb
-    ├── SJ_Deep_For_Algo_Trading_03.ipynb
-    └── *_D1.csv                             # داده‌های روزانه فارکس و رمزارزها
+├── ch10/                                    # نوت‌بوک‌ها و فایل‌های CSV تمرینی
+│   ├── SJ_Deep_For_Algo_Trading_02.ipynb
+│   ├── SJ_Deep_For_Algo_Trading_03.ipynb
+│   └── *_D1.csv                             # داده‌های روزانه فارکس و رمزارزها
+└── data/                                    # دیتاست‌های تمرینی اکسل
+    └── petrochemical_utility_messy.xlsx     # داده بهم‌ریخته پروژه یوتیلیتی پتروشیمی (۱۰۰۰ رکورد)
 ```
 
 ---
@@ -51,7 +53,7 @@ dammlea/
 | ۷ | تحلیل اکتشافی داده‌ها (`EDA`) و ساخت فیچرهای سهام | [07-exploratory-data-analysis.md](07-exploratory-data-analysis.md) | — |
 | ۸ | ساخت فیچرهای سهام در پایتون (`SMA`، نوسان `MSD` و `RSI`) | [08-feature-engineering-in-python.md](lessons/08-feature-engineering-in-python.md) | [SJ_Deep_For_Algo_Trading_03.ipynb](ch10/SJ_Deep_For_Algo_Trading_03.ipynb) |
 | ۹ | ساخت تابع خودکار `feature_engineering` برای پیش‌پردازش سهام | [09-feature-engineering-function.md](lessons/09-feature-engineering-function.md) | [SJ_Deep_For_Algo_Trading_03.ipynb](ch10/SJ_Deep_For_Algo_Trading_03.ipynb) |
-| ۱۰ | معادل‌سازی عملیات `Power BI` در پایتون (`Power Query` و `DAX` تا `Pandas`) | [10-powerbi-to-python-pandas.md](lessons/10-powerbi-to-python-pandas.md) | — |
+| ۱۰ | معادل‌سازی عملیات `Power BI` در پایتون (`Power Query` و `DAX` تا `Pandas`) | [10-powerbi-to-python-pandas.md](lessons/10-powerbi-to-python-pandas.md) | [petrochemical_utility_messy.xlsx](data/petrochemical_utility_messy.xlsx) |
 
 ---
 
