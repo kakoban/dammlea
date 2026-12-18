@@ -1,0 +1,66 @@
+# یادگیری عمیق برای پیش‌بینی قیمت سهام و معاملات الگوریتمی
+
+مجموعه درسنامه‌های فارسی، نوت‌بوک‌ها و داده‌های تمرینی همراه دوره **«آموزش جامع دیپ لرنینگ برای پیش‌بینی قیمت سهام و استراتژی معاملاتی خودکار»** (مکتب‌خونه).  
+تمام درسنامه‌ها به زبان ساده و قدم‌به‌قدم برای یادگیری از صفر (حتی بدون پیش‌زمینه برنامه‌نویسی) نوشته شده‌اند.
+
+---
+
+## ساختار مخزن
+
+```text
+dammlea/
+├── README.md
+├── 07-exploratory-data-analysis.md          # درسنامه ۷: تحلیل اکتشافی داده‌ها (EDA)
+├── lessons/                                 # درسنامه‌های ۱ تا ۶ و ۸
+│   ├── 01-environment-setup.md
+│   ├── 02-gpu-setup-and-cpu-vs-gpu-test.md
+│   ├── 03-python-basics-numpy.md
+│   ├── 04-python-basics-pandas.md
+│   ├── 05-python-basics-matplotlib.md
+│   ├── 06-data-preprocessing-and-sources.md
+│   └── 08-feature-engineering-in-python.md
+└── ch10/                                    # نوت‌بوک‌ها و فایل‌های CSV تمرینی
+    ├── SJ_Deep_For_Algo_Trading_02.ipynb
+    ├── SJ_Deep_For_Algo_Trading_03.ipynb
+    └── *_D1.csv                             # داده‌های روزانه فارکس و رمزارزها
+```
+
+---
+
+## فهرست درسنامه‌ها
+
+### فصل ۱ و راه‌اندازی محیط
+| شماره | عنوان | فایل |
+| :---: | --- | --- |
+| ۱ | آشنایی از صفر با پایتون، محیط مجازی، Conda و Jupyter | [01-environment-setup.md](lessons/01-environment-setup.md) |
+| ۲ | فعال‌سازی GPU و مقایسه سرعت CPU و GPU در عمل | [02-gpu-setup-and-cpu-vs-gpu-test.md](lessons/02-gpu-setup-and-cpu-vs-gpu-test.md) |
+
+### فصل ۲: مقدمات پایتون مورد نیاز
+| شماره | عنوان | فایل |
+| :---: | --- | --- |
+| ۳ | مقدمات پایتون و کار با جدول اعداد (`NumPy`) | [03-python-basics-numpy.md](lessons/03-python-basics-numpy.md) |
+| ۴ | کار با جدول‌های مالی و اکسل در پایتون (`Pandas`) | [04-python-basics-pandas.md](lessons/04-python-basics-pandas.md) |
+| ۵ | رسم نمودار و بصری‌سازی داده‌ها در پایتون (`Matplotlib`) | [05-python-basics-matplotlib.md](lessons/05-python-basics-matplotlib.md) |
+
+### فصل ۳: پیش‌پردازش داده‌های مورد نیاز یادگیری عمیق
+| شماره | عنوان | فایل | نوت‌بوک مرتبط |
+| :---: | --- | --- | --- |
+| ۶ | پیش‌پردازش داده‌ها و دریافت قیمت از فایل، Yahoo Finance و بورس تهران | [06-data-preprocessing-and-sources.md](lessons/06-data-preprocessing-and-sources.md) | [SJ_Deep_For_Algo_Trading_02.ipynb](ch10/SJ_Deep_For_Algo_Trading_02.ipynb) |
+| ۷ | تحلیل اکتشافی داده‌ها (`EDA`) و ساخت فیچرهای سهام | [07-exploratory-data-analysis.md](07-exploratory-data-analysis.md) | — |
+| ۸ | ساخت فیچرهای سهام در پایتون (`SMA`، نوسان `MSD` و `RSI`) | [08-feature-engineering-in-python.md](lessons/08-feature-engineering-in-python.md) | [SJ_Deep_For_Algo_Trading_03.ipynb](ch10/SJ_Deep_For_Algo_Trading_03.ipynb) |
+
+---
+
+## داده‌ها و نوت‌بوک‌های پوشه `ch10`
+
+- **نوت‌بوک‌ها:**
+  - [SJ_Deep_For_Algo_Trading_02.ipynb](ch10/SJ_Deep_For_Algo_Trading_02.ipynb) — خواندن CSV، دریافت داده از `yfinance` و `finpy_tse`
+  - [SJ_Deep_For_Algo_Trading_03.ipynb](ch10/SJ_Deep_For_Algo_Trading_03.ipynb) — محاسبه `SMA`، `MSD`، `RSI` و ساخت تابع `feature_engineering`
+- **دیتاست‌های روزانه (`D1`):**  
+  `AUDCAD_D1.csv`, `AUDUSD_D1.csv`, `BTCUSD_D1.csv`, `ETCUSD_D1.csv`, `ETHUSD_D1.csv`, `EURGBP_D1.csv`, `EURUSD_D1.csv`, `GBPUSD_D1.csv`, `LTCUSD_D1.csv`
+
+---
+
+## شروع سریع
+
+برای راه‌اندازی محیط پایتون، نصب کتابخانه‌ها (`numpy`, `pandas`, `matplotlib`, `yfinance`, `finpy_tse`, `ta`) و اجرای نوت‌بوک‌ها، از [درسنامه ۱](lessons/01-environment-setup.md) شروع کنید.
