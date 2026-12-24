@@ -20,7 +20,9 @@ dammlea/
 │   ├── 06-data-preprocessing-and-sources.md
 │   ├── 08-feature-engineering-in-python.md
 │   ├── 09-feature-engineering-function.md
-│   └── 10-powerbi-to-python-pandas.md
+│   ├── 10-powerbi-to-python-pandas.md
+│   ├── 11-notebook-03-amateur-guide.md
+│   └── 12-ann-building-blocks.md
 ├── ch10/                                    # نوت‌بوک‌ها و فایل‌های CSV تمرینی
 │   ├── SJ_Deep_For_Algo_Trading_02.ipynb
 │   ├── SJ_Deep_For_Algo_Trading_03.ipynb
@@ -54,6 +56,12 @@ dammlea/
 | ۸ | ساخت فیچرهای سهام در پایتون (`SMA`، نوسان `MSD` و `RSI`) | [08-feature-engineering-in-python.md](lessons/08-feature-engineering-in-python.md) | [SJ_Deep_For_Algo_Trading_03.ipynb](ch10/SJ_Deep_For_Algo_Trading_03.ipynb) |
 | ۹ | ساخت تابع خودکار `feature_engineering` برای پیش‌پردازش سهام | [09-feature-engineering-function.md](lessons/09-feature-engineering-function.md) | [SJ_Deep_For_Algo_Trading_03.ipynb](ch10/SJ_Deep_For_Algo_Trading_03.ipynb) |
 | ۱۰ | معادل‌سازی عملیات `Power BI` در پایتون (`Power Query` و `DAX` تا `Pandas`) | [10-powerbi-to-python-pandas.md](lessons/10-powerbi-to-python-pandas.md) | [petrochemical_utility_messy.xlsx](data/petrochemical_utility_messy.xlsx) |
+| ۱۱ | آموزش کاملاً ساده ساخت ویژگی‌های سهام (مخصوص مبتدی‌ها) | [11-notebook-03-amateur-guide.md](lessons/11-notebook-03-amateur-guide.md) | [SJ_Deep_For_Algo_Trading_03_Teaching.ipynb](ch10/SJ_Deep_For_Algo_Trading_03_Teaching.ipynb) |
+
+### بخش ۴: شبکه‌های عصبی مصنوعی (`ANN`)
+| شماره | عنوان | فایل |
+| :---: | --- | --- |
+| ۱۲ | شبکه عصبی مصنوعی (`ANN`) و بلوک‌های سازنده آن | [12-ann-building-blocks.md](lessons/12-ann-building-blocks.md) |
 
 ---
 
